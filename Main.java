@@ -1,19 +1,20 @@
-/* 
-import org.jline.reader.*;
-import org.jline.reader.impl.*;
-import org.jline.terminal.*;
-import org.jline.terminal.impl.*;
-*/
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 
 public class Main {
     
     public static void main(String[] args) { 
+
         gameLoop();
         System.out.println();
     }
     
     
-    static Board board = new Board(20, 10);
+    
+    static Board board = new Board(40, 20);
     static Snake snake = new Snake(board);        
     
     
@@ -27,6 +28,8 @@ public class Main {
             else if ( Slot.APPLE.equals(front) ) {snake.walk( true);} 
             else if ( Slot.SNAKE.equals(front) || Slot.WALL.equals(front) ) {snake.die();}
             
+            int[] newDirection = SnakeInput.getDirInCola();
+            snake.setDirection(newDirection);
             waitCoolDown();
         }
         Interface.printGameOver();
@@ -82,19 +85,28 @@ class Interface {
         System.out.println(gameOver);
     }
 
-    /*
-    public static void inputRaw () {
-        Terminal terminal = TerminalBuilder.builder()
-        .jna(true)
-        .system(true)
-        .build();
-        try {
-            terminal.enterRawMode();
-            Reader reader = terminal.reader();
-            int charCode = reader.read(); // Leer carácter en tiempo real
-        } finally {
-            terminal.close();
-        }
+}
+
+
+
+class SnakeInput extends KeyAdapter {
+    
+    private static int[] cola = {1,0}; //derecha
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int[] nueva = switch (e.getKeyCode()) {
+            case KeyEvent.VK_UP,    KeyEvent.VK_W -> cola = new int[] { 0,-1};
+            case KeyEvent.VK_DOWN,  KeyEvent.VK_S -> cola = new int[] { 0, 1};
+            case KeyEvent.VK_LEFT,  KeyEvent.VK_A -> cola = new int[] {-1, 0};
+            case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> cola = new int[] { 1, 0};
+            default -> null;
+        };
+
+        if (nueva == null) return;
+
     }
-    */
+
+    // Llamar una sola vez al inicio de cada tick del game loop
+    public static int[] getDirInCola() {return cola;}
 }

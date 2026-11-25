@@ -19,7 +19,7 @@ public class Snake {
 
         this.snakeCoords = newSnakeCoords;
         this.snakeCoords = centerSnakeCoord(board);
-        this.direction = new int[]{1,0};
+        this.direction = new int[]{0,-1};
     }
     List<int[]> centerSnakeCoord (Board board) {
         List<int[]> newSnakeCoords = snakeCoords;
@@ -55,14 +55,5 @@ public class Snake {
     public boolean     isAlive   () {return alive;}
     public List<int[]> getCoords () {return snakeCoords;}
     
-    public void setDirection (int directionNumber) {
-        switch (directionNumber) {
-            case 0: direction = new int[] { 1,0}; break; //right 
-            case 1: direction = new int[] {-1,0}; break; //left
-            case 2: direction = new int[] {0, 1}; break; //down
-            case 3: direction = new int[] {0,-1}; break; //up
-        
-            default: break;
-        }
-    } 
+    public void setDirection (int[] newDirection) {direction = newDirection;} 
 }

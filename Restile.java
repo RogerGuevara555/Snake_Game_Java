@@ -6,7 +6,7 @@ public class Restile {
     static final String CEIL_ICON = "=";
     static final String WALL = "|";
     static final String CORNER = ":";
-    static final String SNAKE_HEAD = "O";
+    static final String SNAKE_HEAD = "C";
     static final String SNAKE_BODY = "o";
     static final String FOOD = "à";
     static final String SPACE = "-";
