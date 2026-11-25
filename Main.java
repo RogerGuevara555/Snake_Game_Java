@@ -1,25 +1,37 @@
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import javax.swing.*;
+//import java.awt.*;
 
 
 public class Main {
     
+    public static SnakePanel panel = new SnakePanel(new SnakeInput(), 50, 20, 18);
+    
     public static void main(String[] args) { 
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Snake");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            panel.mostrar(frame);
 
+            new Timer(150, e -> {
+                gameLoop();
+                //panel.imprimir("aaaa");
+            }).start();
+        });
+        
         gameLoop();
         System.out.println();
     }
     
     
-    
+
     static Board board = new Board(40, 20);
     static Snake snake = new Snake(board);        
     
     
     static void gameLoop () {
-        while (snake.isAlive()) {
+        //while (snake.isAlive()) {
             updateBoard();
             
             int[] frontCoord = snake.getFrontCoord();
@@ -30,8 +42,8 @@ public class Main {
             
             int[] newDirection = SnakeInput.getDirInCola();
             snake.setDirection(newDirection);
-            waitCoolDown();
-        }
+            //waitCoolDown();
+        //}
         Interface.printGameOver();
     }
     
@@ -45,7 +57,7 @@ public class Main {
         String[][] decoratedBoard = Restile.decorateBoard(board.getBoard(), snake);
         String printableBoard = Restile.makeStringBoard(decoratedBoard);
         
-        Interface.printFrame(printableBoard);
+        Main.panel.imprimir(printableBoard);
     }
 
 
@@ -69,7 +81,7 @@ class Interface {
 
 
     static void printFrame(String printableBoard) {
-        System.out.println(printableBoard);
+        Main.panel.imprimir(printableBoard);
     }
 
 
@@ -82,7 +94,7 @@ class Interface {
                 | |_\\ \\ (_| | | | | | |  __/ \\ \\_/ /\\ V /  __/ |   
                  \\____/\\__,_|_| |_| |_|\\___|  \\___/  \\_/ \\___|_|   
                 """;;
-        System.out.println(gameOver);
+        Main.panel.imprimir(gameOver);
     }
 
 }
