@@ -59,17 +59,16 @@ class PlayerInput extends KeyAdapter {
     @Override
     public void keyPressed(KeyEvent e) {
         int[] nueva = switch (e.getKeyCode()) {
-            case KeyEvent.VK_UP,    KeyEvent.VK_W -> cola = new int[] { 0,-1};
-            case KeyEvent.VK_DOWN,  KeyEvent.VK_S -> cola = new int[] { 0, 1};
-            case KeyEvent.VK_LEFT,  KeyEvent.VK_A -> cola = new int[] {-1, 0};
-            case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> cola = new int[] { 1, 0};
+            case KeyEvent.VK_UP,    KeyEvent.VK_W -> new int[] { 0,-1};
+            case KeyEvent.VK_DOWN,  KeyEvent.VK_S -> new int[] { 0, 1};
+            case KeyEvent.VK_LEFT,  KeyEvent.VK_A -> new int[] {-1, 0};
+            case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> new int[] { 1, 0};
             default -> null;
         };
 
         if (nueva == null) return;
-
+        cola = nueva;
     }
 
-    // Llamar una sola vez al inicio de cada tick del game loop
     public static int[] getDirInCola() {return cola;}
 }
