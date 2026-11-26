@@ -7,7 +7,7 @@ public class Main {
     
     static Board board = new Board(40, 20);
     static Snake snake = new Snake(board);        
-    public static SnakePanel panel = new SnakePanel(new SnakeInput(), 44, 23, 12);
+    static SnakePanel panel = new SnakePanel(new PlayerInput(), 55, 20, 15);
     
     public static void main(String[] args) { 
         SwingUtilities.invokeLater(() -> {
@@ -17,84 +17,42 @@ public class Main {
 
             new Timer(150, e -> {
                 gameLoop();
+                if (!snake.isAlive()) {
+                    ((Timer) e.getSource()).stop();
+                }
             }).start();
 
-            Interface.printGameOver();
         });
     }
     
     
-    
-    static boolean gameLoop () {
-        updateBoard();
-        
+    static void gameLoop () {
+        int[] newDirection = PlayerInput.getDirInCola();
         int[] frontCoord = snake.getFrontCoord();
         char front = board.getBoardSlot(frontCoord);
-        int[] newDirection = SnakeInput.getDirInCola();
+        
         snake.setDirection(newDirection);
-
-        if      ( Slot.VOID .equals(front) ) {snake.walk(false);}
-        else if ( Slot.APPLE.equals(front) ) {snake.walk( true);} 
-        else if ( Slot.SNAKE.equals(front) || Slot.WALL.equals(front) ) {snake.die();}
-
-        return snake.isAlive();
+        snake.upgradeState(front);
+        
+        updateBoard();
     }
-    
+
 
     static void updateBoard () {
-        Interface.cleanTerminal();
-
         board.reset();
         board.putSnakeInBoard(snake);
         
         String[][] decoratedBoard = Restile.decorateBoard(board.getBoard(), snake);
         String printableBoard = Restile.makeStringBoard(decoratedBoard);
         
-        Main.panel.imprimir(printableBoard);
-    }
-
-
-    static void waitCoolDown () {
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        panel.imprimir(printableBoard);
+        if (!snake.isAlive()) panel.printGameOver();
     }
 }
 
 
 
-class Interface {
-    
-    static void cleanTerminal () {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
-    }
-
-
-    static void printFrame(String printableBoard) {
-        Main.panel.imprimir(printableBoard);
-    }
-
-
-    public static void printGameOver () {
-        String gameOver = """
-                 _____                        _____                
-                |  __ \\                      |  _  |               
-                | |  \\/ __ _ _ __ ___   ___  | | | |_   _____ _ __ 
-                | | __ / _` | '_ ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__|
-                | |_\\ \\ (_| | | | | | |  __/ \\ \\_/ /\\ V /  __/ |   
-                 \\____/\\__,_|_| |_| |_|\\___|  \\___/  \\_/ \\___|_|   
-                """;;
-        Main.panel.imprimir(gameOver);
-    }
-
-}
-
-
-
-class SnakeInput extends KeyAdapter {
+class PlayerInput extends KeyAdapter {
     
     private static int[] cola = {1,0}; //derecha
 

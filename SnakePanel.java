@@ -1,10 +1,11 @@
 import javax.swing.*;
 import java.awt.*;
 
+
 public class SnakePanel extends JPanel {
     private final JTextArea area = new JTextArea();
 
-    public SnakePanel(SnakeInput input, int cols, int filas, int tamFuente) {
+    public SnakePanel(PlayerInput input, int cols, int filas, int tamFuente) {
         area.setEditable(false);
         area.setFocusable(true);
         area.setBackground(Color.BLACK);
@@ -28,5 +29,17 @@ public class SnakePanel extends JPanel {
 
     public void imprimir(String frameTexto) {
         area.setText(frameTexto);
+    }
+
+    public void printGameOver () {
+        String gameOver = """
+                 _____                        _____                
+                |  __ \\                      |  _  |               
+                | |  \\/ __ _ _ __ ___   ___  | | | |_   _____ _ __ 
+                | | __ / _` | '_ ` _ \\ / _ \\ | | | \\ \\ / / _ \\ '__|
+                | |_\\ \\ (_| | | | | | |  __/ \\ \\_/ /\\ V /  __/ |   
+                 \\____/\\__,_|_| |_| |_|\\___|  \\___/  \\_/ \\___|_|   
+                """;;
+        imprimir(gameOver);
     }
 }

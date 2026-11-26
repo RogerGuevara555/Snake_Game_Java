@@ -31,7 +31,7 @@ public class Snake {
     }
 
 
-    public void walk (boolean grow) {
+    void walk (boolean grow) {
         int snakeSize = snakeCoords.size();
         int[] frontCoord = getFrontCoord();
         snakeCoords.addFirst(frontCoord);
@@ -41,6 +41,20 @@ public class Snake {
     }
 
     
+    public void        die       () {alive = false;}
+    public boolean     isAlive   () {return alive;}
+    public List<int[]> getCoords () {return snakeCoords;}
+    
+    public void setDirection (int[] newDirection) {direction = newDirection;} 
+    
+    
+    public void upgradeState(char front) {
+        if      ( Slot.VOID .equals(front) ) {walk(false);}
+        else if ( Slot.APPLE.equals(front) ) {walk(true );} 
+        else if ( Slot.SNAKE.equals(front) || Slot.WALL.equals(front) ) {die();}
+    }
+    
+
     public int[] getFrontCoord () {
         int[] headCoord = snakeCoords.get(0);
         int[] frontCoord = new int[] {
@@ -49,11 +63,4 @@ public class Snake {
         }; // suma vectorial
         return frontCoord;
     }
-
-
-    public void        die       () {alive = false;}
-    public boolean     isAlive   () {return alive;}
-    public List<int[]> getCoords () {return snakeCoords;}
-    
-    public void setDirection (int[] newDirection) {direction = newDirection;} 
 }
