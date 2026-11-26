@@ -8,7 +8,7 @@ public class SnakePanel extends JPanel {
         area.setEditable(false);
         area.setFocusable(true);
         area.setBackground(Color.BLACK);
-        area.setForeground(Color.GREEN);
+        area.setForeground(Color.WHITE);
         area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, tamFuente));
         area.setColumns(cols);
         area.setRows(filas);

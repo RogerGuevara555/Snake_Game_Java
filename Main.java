@@ -1,12 +1,13 @@
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import javax.swing.*;
-//import java.awt.*;
 
 
 public class Main {
     
-    public static SnakePanel panel = new SnakePanel(new SnakeInput(), 50, 20, 18);
+    static Board board = new Board(40, 20);
+    static Snake snake = new Snake(board);        
+    public static SnakePanel panel = new SnakePanel(new SnakeInput(), 44, 23, 12);
     
     public static void main(String[] args) { 
         SwingUtilities.invokeLater(() -> {
@@ -16,35 +17,27 @@ public class Main {
 
             new Timer(150, e -> {
                 gameLoop();
-                //panel.imprimir("aaaa");
             }).start();
+
+            Interface.printGameOver();
         });
-        
-        gameLoop();
-        System.out.println();
     }
     
     
+    
+    static boolean gameLoop () {
+        updateBoard();
+        
+        int[] frontCoord = snake.getFrontCoord();
+        char front = board.getBoardSlot(frontCoord);
+        int[] newDirection = SnakeInput.getDirInCola();
+        snake.setDirection(newDirection);
 
-    static Board board = new Board(40, 20);
-    static Snake snake = new Snake(board);        
-    
-    
-    static void gameLoop () {
-        //while (snake.isAlive()) {
-            updateBoard();
-            
-            int[] frontCoord = snake.getFrontCoord();
-            char front = board.getBoardSlot(frontCoord);
-            if      ( Slot.VOID.equals (front) ) {snake.walk(false);}
-            else if ( Slot.APPLE.equals(front) ) {snake.walk( true);} 
-            else if ( Slot.SNAKE.equals(front) || Slot.WALL.equals(front) ) {snake.die();}
-            
-            int[] newDirection = SnakeInput.getDirInCola();
-            snake.setDirection(newDirection);
-            //waitCoolDown();
-        //}
-        Interface.printGameOver();
+        if      ( Slot.VOID .equals(front) ) {snake.walk(false);}
+        else if ( Slot.APPLE.equals(front) ) {snake.walk( true);} 
+        else if ( Slot.SNAKE.equals(front) || Slot.WALL.equals(front) ) {snake.die();}
+
+        return snake.isAlive();
     }
     
 
