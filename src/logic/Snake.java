@@ -12,24 +12,23 @@ public class Snake {
     private boolean alive=true;
 
     
-    public Snake (Board board) {
+    public Snake () {
         List<int[]> newSnakeCoords = new ArrayList<int[]>();
             newSnakeCoords.add(new int[]{ 0,0});
             newSnakeCoords.add(new int[]{-1,0});
             newSnakeCoords.add(new int[]{-2,0});
             newSnakeCoords.add(new int[]{-3,0});
-
         this.snakeCoords = newSnakeCoords;
-        this.snakeCoords = centerSnakeCoord(board);
         this.direction = new int[]{0,-1};
     }
-    List<int[]> centerSnakeCoord (Board board) {    //que solo se tengan que pasar los parámetros de board
-        List<int[]> newSnakeCoords = snakeCoords;   //        ^
-        for (int[] coord : newSnakeCoords){         //        |
-            coord[0] += board.X/2;          // correlacion confusa, es mejor que snake quede encapsulada en board
-            coord[1] += board.Y/2;
+
+    void centerSnakeCoord (int boardX, int boardY) {
+        List<int[]> newSnakeCoords = snakeCoords;
+        for (int[] coord : newSnakeCoords){
+            coord[0] += boardX/2;
+            coord[1] += boardY/2;
         }
-        return newSnakeCoords;
+        this.snakeCoords = newSnakeCoords;
     }
 
 

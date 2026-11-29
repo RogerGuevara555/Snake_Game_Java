@@ -6,8 +6,8 @@ import javax.swing.*;
 
 public class Main {
     
-    static Board board = new Board(40, 20);
-    static Snake snake = new Snake(board);        
+    static Snake snake = new Snake();        
+    static Board board = new Board(40, 20, snake);
     static SnakePanel panel = new SnakePanel(new PlayerInput(), 55, 20, 15);
     
     public static void main(String[] args) { 
@@ -41,7 +41,6 @@ public class Main {
 
     static void updateBoard () {
         board.reset();
-        board.putSnakeInBoard(snake);
         
         String[][] decoratedBoard = Restile.decorateBoard(board.getBoard(), snake);
         String printableBoard = Restile.makeStringBoard(decoratedBoard);

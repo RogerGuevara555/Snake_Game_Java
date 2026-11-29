@@ -2,8 +2,9 @@ package logic;
 
 public class Board {
 
+    private Snake snake;
     private char[][] board;
-    final int X;                //aquí deberían encapsularse snake y fruits
+    final int X;                
     final int Y;
 
     
@@ -11,6 +12,13 @@ public class Board {
         this.X = x;
         this.Y = y;
         this.board = makeBoard(x, y);
+    }
+    public Board (int x, int y, Snake snake) {
+        this.X = x;
+        this.Y = y;
+        this.snake = snake;
+        this.board = makeBoard(x, y);
+        snake.centerSnakeCoord(x, y); putSnakeInBoard();
     }
     
 
@@ -26,17 +34,20 @@ public class Board {
     }
 
 
-    public void putSnakeInBoard (Snake snake) {     //( Board <- Snake )
+    void putSnakeInBoard () {                   //( Board <- Snake )
         for (int[] coord : snake.getCoords()){
-            setBoardSlot(coord, Slot.SNAKE.getRepr());
+            setBoardSlot(coord, Slot.SNAKE.getRepr());  //quitar el getRpr por un .value
         }
     }
 
-    void setBoardSlot (int[] coord, char icon) {
-        int coord_X = coord[0]; 
-        int coord_Y = coord[1];
-        board[coord_Y][coord_X] = icon;
+
+    public void reset () {
+        this.board = makeBoard(X, Y); 
+        putSnakeInBoard();
+        //putFruitsInBoard();
     }
+
+
     public char getBoardSlot (int[] coord) {
         int coord_X = coord[0]; 
         int coord_Y = coord[1];
@@ -48,8 +59,11 @@ public class Board {
         else
             return Slot.WALL.getRepr();
     }
-
-
+    void setBoardSlot (int[] coord, char icon) {
+        int coord_X = coord[0]; 
+        int coord_Y = coord[1];
+        board[coord_Y][coord_X] = icon;
+    }
     public char[][] getBoard () {return board;} 
-    public void reset () {this.board = makeBoard(X, Y);}
+
 }
