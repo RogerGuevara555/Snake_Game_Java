@@ -1,7 +1,9 @@
-enum Slot {
+package logic.Slot;
+
+public enum Slot {
     VOID ('-'),
     SNAKE('o'),
-    APPLE('2'),
+    APPLE('2'),  
     WALL ('3');
     
     private final char repr;
@@ -14,7 +16,7 @@ enum Slot {
         return this.repr;
     }
     
-    public boolean equals (char icon) {
+    public boolean equals (char icon) {     //eliminar esta funcion y poner comparación normal
         return icon == getRepr();
     }
 }

@@ -1,3 +1,5 @@
+package logic.Snake;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,10 +23,10 @@ public class Snake {
         this.snakeCoords = centerSnakeCoord(board);
         this.direction = new int[]{0,-1};
     }
-    List<int[]> centerSnakeCoord (Board board) {
-        List<int[]> newSnakeCoords = snakeCoords;
-        for (int[] coord : newSnakeCoords){
-            coord[0] += board.X/2;          // ya veré donde pongo mejor esto
+    List<int[]> centerSnakeCoord (Board board) {    //que solo se tengan que pasar los parámetros de board
+        List<int[]> newSnakeCoords = snakeCoords;   //        ^
+        for (int[] coord : newSnakeCoords){         //        |
+            coord[0] += board.X/2;          // correlacion confusa, es mejor que snake quede encapsulada en board
             coord[1] += board.Y/2;
         }
         return newSnakeCoords;

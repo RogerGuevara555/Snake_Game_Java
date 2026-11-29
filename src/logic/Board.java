@@ -1,8 +1,9 @@
+package logic.Board;
+
 public class Board {
-    
 
     private char[][] board;
-    final int X;
+    final int X;                //aquí deberían encapsularse snake y fruits
     final int Y;
 
     

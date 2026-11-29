@@ -1,3 +1,5 @@
+package complemments.SnakePanel;
+
 import javax.swing.*;
 import java.awt.*;
 
