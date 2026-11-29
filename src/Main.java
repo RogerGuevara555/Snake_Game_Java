@@ -17,7 +17,7 @@ public class Main {
             panel.mostrar(frame);
 
             new Timer(150, e -> {
-                gameLoop();
+                run();
                 if (!snake.isAlive()) {
                     ((Timer) e.getSource()).stop();
                 }
@@ -27,7 +27,7 @@ public class Main {
     }
     
     
-    static void gameLoop () {
+    static void run () {
         int[] newDirection = PlayerInput.getDirInCola();
         int[] frontCoord = snake.getFrontCoord();
         char front = board.getBoardSlot(frontCoord);
@@ -42,7 +42,8 @@ public class Main {
     static void updateBoard () {
         board.reset();
         
-        String[][] decoratedBoard = Restile.decorateBoard(board.getBoard(), snake);
+        int[] headCoord = snake.getCoords().getFirst();
+        String[][] decoratedBoard = Restile.decorateBoard(board.getBoard(), headCoord);
         String printableBoard = Restile.makeStringBoard(decoratedBoard);
         
         panel.imprimir(printableBoard);

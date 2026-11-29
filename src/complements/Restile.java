@@ -1,7 +1,5 @@
 package complements;
 
-import logic.Snake;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,8 +33,7 @@ public class Restile {
     }
 
     
-    public static String[][] decorateBoard (char[][] board, Snake snake) {
-        int[] headCoord = snake.getCoords().getFirst();
+    public static String[][] decorateBoard (char[][] board, int[] headCoord) {
         String[][] boardStrings = changeMatrixType(board);
         String[][] boardStWithHead = displayHeadInBoard(boardStrings, headCoord);
         return boardStWithHead;
