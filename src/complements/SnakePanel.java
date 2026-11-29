@@ -1,4 +1,4 @@
-package complemments.SnakePanel;
+package complements;
 
 import javax.swing.*;
 import java.awt.*;

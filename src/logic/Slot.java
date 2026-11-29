@@ -1,4 +1,4 @@
-package logic.Slot;
+package logic;
 
 public enum Slot {
     VOID ('-'),

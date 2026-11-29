@@ -1,4 +1,6 @@
-package complemments.Restile;
+package complements;
+
+import logic.Snake;
 
 import java.util.ArrayList;
 import java.util.List;

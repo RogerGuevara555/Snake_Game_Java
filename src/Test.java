@@ -1,3 +1,5 @@
+import logic;
+
 // Esta clase es solo para hacer pruebas
 
 public class Test {

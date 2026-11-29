@@ -1,4 +1,4 @@
-package logic.Board;
+package logic;
 
 public class Board {
 
@@ -37,7 +37,7 @@ public class Board {
         int coord_Y = coord[1];
         board[coord_Y][coord_X] = icon;
     }
-    char getBoardSlot (int[] coord) {
+    public char getBoardSlot (int[] coord) {
         int coord_X = coord[0]; 
         int coord_Y = coord[1];
         boolean inRangeX = coord_X>=0 && coord_X<X;

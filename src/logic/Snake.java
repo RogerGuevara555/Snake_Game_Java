@@ -1,4 +1,4 @@
-package logic.Snake;
+package logic;
 
 import java.util.ArrayList;
 import java.util.List;
