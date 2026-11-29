@@ -27,7 +27,7 @@ public class Board {
 
         for (int row = 0; row < y; row++) {
             for (int slot = 0; slot < x; slot++) {
-                newBoard[row][slot] = Slot.VOID.getRepr();
+                newBoard[row][slot] = Slot.VOID.repr;
             }
         }
         return newBoard;
@@ -36,7 +36,7 @@ public class Board {
 
     void putSnakeInBoard () {                   //( Board <- Snake )
         for (int[] coord : snake.getCoords()){
-            setBoardSlot(coord, Slot.SNAKE.getRepr());  //quitar el getRpr por un .value
+            setBoardSlot(coord, Slot.SNAKE.repr);  //quitar el getRpr por un .value
         }
     }
 
@@ -57,7 +57,7 @@ public class Board {
         if (inRangeX && inRangeY)
             return board[coord_Y][coord_X];
         else
-            return Slot.WALL.getRepr();
+            return Slot.WALL.repr;
     }
     void setBoardSlot (int[] coord, char icon) {
         int coord_X = coord[0]; 

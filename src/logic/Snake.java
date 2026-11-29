@@ -50,9 +50,9 @@ public class Snake {
     
     
     public void upgradeState(char front) {
-        if      ( Slot.VOID .equals(front) ) {walk(false);}
-        else if ( Slot.APPLE.equals(front) ) {walk(true );} 
-        else if ( Slot.SNAKE.equals(front) || Slot.WALL.equals(front) ) {die();}
+        if      ( front == Slot.VOID .repr ) {walk(false);}
+        else if ( front == Slot.APPLE.repr ) {walk(true );} 
+        else if ( front == Slot.SNAKE.repr || front == Slot.WALL.repr ) {die();}
     }
     
 
