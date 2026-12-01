@@ -7,7 +7,7 @@ import java.awt.*;
 public class SnakePanel extends JPanel {
     private final JTextArea area = new JTextArea();
 
-    public SnakePanel(PlayerInput input, int cols, int filas, int tamFuente) {
+    public SnakePanel(int cols, int filas, int tamFuente) {
         area.setEditable(false);
         area.setFocusable(true);
         area.setBackground(Color.BLACK);
@@ -15,7 +15,7 @@ public class SnakePanel extends JPanel {
         area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, tamFuente));
         area.setColumns(cols);
         area.setRows(filas);
-        area.addKeyListener(input);
+        area.addKeyListener(new PlayerInput());
 
         setLayout(new BorderLayout());
         add(area, BorderLayout.CENTER);

@@ -8,7 +8,7 @@ public class Main {
     
     static Snake snake = new Snake();        
     static Board board = new Board(40, 20, snake);
-    static SnakePanel panel = new SnakePanel(new PlayerInput(), 55, 20, 15);
+    static SnakePanel panel = new SnakePanel(55, 20, 15);
     
     public static void main(String[] args) { 
         SwingUtilities.invokeLater(() -> {
