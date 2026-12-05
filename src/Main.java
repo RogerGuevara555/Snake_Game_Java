@@ -6,9 +6,12 @@ import javax.swing.*;
 
 public class Main {
     
+    static int X = 40;
+    static int Y = 20;
+
     static Snake snake = new Snake();        
-    static Board board = new Board(40, 20, snake);
-    static SnakePanel panel = new SnakePanel(55, 20, 15);
+    static Board board = new Board(X, Y, snake);
+    static SnakePanel panel = new SnakePanel(X+2, Y+2, 15);
     
     public static void main(String[] args) { 
         SwingUtilities.invokeLater(() -> {

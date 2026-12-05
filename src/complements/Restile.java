@@ -29,7 +29,8 @@ public class Restile {
         for (String row : prePrintableBoard) {printableBoard += WALL + row + WALL + "\n";}
         printableBoard += ceil;
     
-        return "\n" + printableBoard;
+        //return "\n" + printableBoard;
+        return printableBoard;
     }
 
     
