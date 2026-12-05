@@ -7,6 +7,7 @@ import java.awt.event.KeyEvent;
 public class PlayerInput extends KeyAdapter {
     
     private static int[] cola = {1,0}; //derecha
+    private static boolean wasPressed = false;
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -19,8 +20,9 @@ public class PlayerInput extends KeyAdapter {
         };
 
         if (nueva == null) return;
-        cola = nueva;
+        if (!wasPressed) {cola = nueva; wasPressed = true;} 
     }
 
-    public static int[] getDirInCola() {return cola;}
+    public static int[] getCola() {return cola;}
+    public static void enableInput() {wasPressed = false;}
 }

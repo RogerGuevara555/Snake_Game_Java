@@ -6,8 +6,8 @@ import javax.swing.*;
 
 public class Main {
     
-    static int X = 40;
-    static int Y = 20;
+    static int X = 35;
+    static int Y = 15;
 
     static Snake snake = new Snake();        
     static Board board = new Board(X, Y, snake);
@@ -21,6 +21,7 @@ public class Main {
 
             new Timer(150, e -> {
                 run();
+                PlayerInput.enableInput();
                 if (!snake.isAlive()) {
                     ((Timer) e.getSource()).stop();
                 }
@@ -31,7 +32,7 @@ public class Main {
     
     
     static void run () {
-        int[] newDirection = PlayerInput.getDirInCola();
+        int[] newDirection = PlayerInput.getCola();
         int[] frontCoord = snake.getFrontCoord();
         char front = board.getBoardSlot(frontCoord);
         
