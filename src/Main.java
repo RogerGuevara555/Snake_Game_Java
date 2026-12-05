@@ -9,8 +9,9 @@ public class Main {
     static int X = 35;
     static int Y = 15;
 
-    static Snake snake = new Snake();        
-    static Board board = new Board(X, Y, snake);
+    static Snake  snake  = new Snake (); 
+    static Fruits fruits = new Fruits();
+    static Board  board  = new Board (X, Y, snake, fruits);
     static SnakePanel panel = new SnakePanel(X+2, Y+2, 15);
     
     public static void main(String[] args) { 
@@ -38,6 +39,8 @@ public class Main {
         
         snake.setDirection(newDirection);
         snake.upgradeState(front);
+        //fruits.spawnFruit(board.getFreeSlots());
+        
         
         updateBoard();
     }

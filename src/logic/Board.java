@@ -1,8 +1,12 @@
 package logic;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Board {
 
     private Snake snake;
+    private Fruits fruits;
     private char[][] board;
     final int X;                
     final int Y;
@@ -20,6 +24,15 @@ public class Board {
         this.board = makeBoard(x, y);
         snake.centerSnakeCoord(x, y); putSnakeInBoard();
     }
+    public Board (int x, int y, Snake snake, Fruits fruits) {
+        this.X = x;
+        this.Y = y;
+        this.snake = snake;
+        this.fruits = fruits;
+        this.board = makeBoard(x, y);
+        snake.centerSnakeCoord(x, y);      putSnakeInBoard(); 
+        fruits.spawnFruit(getFreeSlots()); putFruitsInBoard();
+    }
     
 
     public char[][] makeBoard (int x, int y) {
@@ -34,9 +47,14 @@ public class Board {
     }
 
 
-    void putSnakeInBoard () {                   //( Board <- Snake )
+    void putSnakeInBoard () {
         for (int[] coord : snake.getCoords()){
-            setBoardSlot(coord, Slot.SNAKE.repr);  //quitar el getRpr por un .value
+            setBoardSlot(coord, Slot.SNAKE.repr);
+        }
+    }                                   // TODO  Debo unificar esta funcion haciendo que resiva como parámetro 
+    void putFruitsInBoard () {          // TODO una clase entidad (padre abstracto de Snake y Fruits)
+        for (int[] coord : fruits.getCoords()){
+            setBoardSlot(coord, Slot.APPLE.repr);
         }
     }
 
@@ -44,7 +62,7 @@ public class Board {
     public void reset () {
         this.board = makeBoard(X, Y); 
         putSnakeInBoard();
-        //putFruitsInBoard();
+        putFruitsInBoard();
     }
 
 
@@ -64,6 +82,18 @@ public class Board {
         int coord_Y = coord[1];
         board[coord_Y][coord_X] = icon;
     }
-    public char[][] getBoard () {return board;} 
+    public char[][] getBoard () {return board;}
+    public List<int[]> getFreeSlots () {
+
+        List<int[]> freeSlots = new ArrayList<>();
+        
+        for (int i=0; i<this.Y; i++) {
+            for (int j=0; j<this.X; j++) {
+                if (board[i][j] == Slot.VOID.repr) freeSlots.add(new int[] {i, j});
+            }
+        }
+
+        return freeSlots;
+    }
 
 }
