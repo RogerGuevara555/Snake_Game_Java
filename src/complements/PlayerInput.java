@@ -4,6 +4,14 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 
+enum Dir {
+    RIGT(new int[] {0,-1}),
+    LEFT(new int[] {0,-1}),
+    UP  (new int[] {0,-1}),
+    DOWN(new int[] {0,-1})
+}
+
+
 public class PlayerInput extends KeyAdapter {
     
     private static int[] cola = {1,0}; //derecha
@@ -22,6 +30,8 @@ public class PlayerInput extends KeyAdapter {
         if (nueva == null) return;
         if (!wasPressed) {cola = nueva; wasPressed = true;} 
     }
+
+    static int[] verifyDir(int[] dir) {}
 
     public static int[] getCola() {return cola;}
     public static void enableInput() {wasPressed = false;}

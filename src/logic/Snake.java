@@ -50,6 +50,14 @@ public class Snake {
     
     
     public void upgradeState(char front) {
+
+        //switch (front) {
+        //    case Slot.VOID .repr -> walk(false);
+        //    case Slot.APPLE.repr -> walk(true );
+        //    case Slot.SNAKE.repr -> die();
+        //    case Slot.SNAKE.repr -> die();
+        //}
+
         if      ( front == Slot.VOID .repr ) {walk(false);}
         else if ( front == Slot.APPLE.repr ) {walk(true );} 
         else if ( front == Slot.SNAKE.repr || front == Slot.WALL.repr ) {die();}
