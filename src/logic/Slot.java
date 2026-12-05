@@ -7,8 +7,5 @@ public enum Slot {
     WALL ('3');
     
     public final char repr;
-
-    Slot (char icon) {
-        this.repr = icon;
-    }
+    private Slot (char icon) {this.repr = icon;}
 }
