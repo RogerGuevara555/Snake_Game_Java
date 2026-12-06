@@ -83,8 +83,8 @@ public class Board {
         board[coord_Y][coord_X] = icon;
     }
     public char[][] getBoard () {return board;}
+    
     public List<int[]> getFreeSlots () {
-
         List<int[]> freeSlots = new ArrayList<>();
         
         for (int i=0; i<this.Y; i++) {
@@ -92,7 +92,6 @@ public class Board {
                 if (board[i][j] == Slot.VOID.repr) freeSlots.add(new int[] {j, i});
             }
         }
-
         return freeSlots;
     }
 

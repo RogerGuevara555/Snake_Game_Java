@@ -6,6 +6,7 @@ import javax.swing.*;
 
 public class Main {
     
+    private static final int cooldown = 150;
     static int X = 35;
     static int Y = 15;
 
@@ -20,7 +21,7 @@ public class Main {
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             panel.mostrar(frame);
 
-            new Timer(150, e -> {
+            new Timer(cooldown, e -> {
                 run();
                 PlayerInput.enableInput();
                 if (!snake.isAlive()) {
@@ -34,13 +35,12 @@ public class Main {
     
     static void run () {
         int[] newDirection = PlayerInput.getCola();
+        snake.setDirection(newDirection);
+
         int[] frontCoord = snake.getFrontCoord();
         char front = board.getBoardSlot(frontCoord);
-        
-        snake.setDirection(newDirection);
         snake.upgradeState(front);
         //fruits.spawnFruit(board.getFreeSlots());
-        
         
         updateBoard();
     }

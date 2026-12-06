@@ -3,7 +3,7 @@ package logic;
 public enum Slot {
     VOID ('-'),
     SNAKE('o'),
-    APPLE('2'),  
+    APPLE('à'), // esto debería ser un 2, pero lo pongo así de momento  
     WALL ('3');
     
     public final char repr;
