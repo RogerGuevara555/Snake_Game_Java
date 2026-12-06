@@ -36,12 +36,17 @@ public class Main {
     static void run () {
         int[] newDirection = PlayerInput.getCola();
         snake.setDirection(newDirection);
-
-        int[] frontCoord = snake.getFrontCoord();
-        char front = board.getBoardSlot(frontCoord);
-        snake.upgradeState(front);
-        //fruits.spawnFruit(board.getFreeSlots());
         
+        int[] frontCoord = snake.getFrontCoord();
+        char front = board.getBoardSlot(frontCoord);   //? aquí hay responsabilidades mezcladas entre Main y Board 
+        snake.upgradeState(front);                     //? que debería identificar bien y arreglar
+        
+        if (board.appleEaten()) {
+            int[] eatenFruitCoord = snake.getHead(); //Pq se la comió y está en donde mismo la cabeza
+            fruits.delete(eatenFruitCoord);
+            fruits.spawnFruit(board.getFreeSlots());
+        }
+
         updateBoard();
     }
 
@@ -49,7 +54,7 @@ public class Main {
     static void updateBoard () {
         board.reset();
         
-        int[] headCoord = snake.getCoords().getFirst();
+        int[] headCoord = snake.getHead();
         String[][] decoratedBoard = Restile.decorateBoard(board.getBoard(), headCoord);
         String printableBoard = Restile.makeStringBoard(decoratedBoard);
         

@@ -57,11 +57,13 @@ public class Snake {
     
 
     public int[] getFrontCoord () {
-        int[] headCoord = snakeCoords.get(0);
+        int[] headCoord = getHead();
         int[] frontCoord = new int[] {
             headCoord[0] + direction[0], 
             headCoord[1] + direction[1]
         }; // suma vectorial
         return frontCoord;
     }
+
+    public int[] getHead () {return snakeCoords.get(0);}
 }

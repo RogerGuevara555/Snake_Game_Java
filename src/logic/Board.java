@@ -1,6 +1,7 @@
 package logic;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Board {
@@ -31,6 +32,7 @@ public class Board {
         this.fruits = fruits;
         this.board = makeBoard(x, y);
         snake.centerSnakeCoord(x, y);      putSnakeInBoard(); 
+        fruits.spawnFruit(getFreeSlots());
         fruits.spawnFruit(getFreeSlots()); putFruitsInBoard();
     }
     
@@ -66,6 +68,20 @@ public class Board {
     }
 
 
+    public boolean appleEaten () {
+        int[] headCoord = snake.getHead();
+
+        for (int[] fruit : fruits.getCoords()) {
+            if ( Arrays.equals(fruit, headCoord) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    public char[][] getBoard () {return board;}
+
     public char getBoardSlot (int[] coord) {
         int coord_X = coord[0]; 
         int coord_Y = coord[1];
@@ -82,7 +98,6 @@ public class Board {
         int coord_Y = coord[1];
         board[coord_Y][coord_X] = icon;
     }
-    public char[][] getBoard () {return board;}
     
     public List<int[]> getFreeSlots () {
         List<int[]> freeSlots = new ArrayList<>();

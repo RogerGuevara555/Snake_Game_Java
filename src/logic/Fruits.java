@@ -3,14 +3,15 @@ package logic;
 import java.util.List;
 import java.util.Random;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 
 public class Fruits {
 
-    private List<int[]> fruitsCoords;
+    private List<int[]> fruitCoords;
     
     public Fruits () {
-        this.fruitsCoords = new ArrayList<int[]>();
+        this.fruitCoords = new ArrayList<int[]>();
     }
 
     public void spawnFruit (List<int[]> freeCoords) {
@@ -18,8 +19,17 @@ public class Fruits {
         int i = rn.nextInt(freeCoords.size());
         int[] newFruit = freeCoords.get(i);
 
-        fruitsCoords.add(newFruit);
+        fruitCoords.add(newFruit);
     }
 
-    public List<int[]> getCoords () {return fruitsCoords;}
+    public void delete (int[] fruitEaten) {
+        for (int[] fruit : fruitCoords) {
+            if ( Arrays.equals(fruitEaten, fruit) ) {
+                fruitCoords.remove(fruit);
+                break;
+            }
+        }
+    }
+
+    public List<int[]> getCoords () {return fruitCoords;}
 }
