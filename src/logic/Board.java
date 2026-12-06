@@ -89,7 +89,7 @@ public class Board {
         
         for (int i=0; i<this.Y; i++) {
             for (int j=0; j<this.X; j++) {
-                if (board[i][j] == Slot.VOID.repr) freeSlots.add(new int[] {i, j});
+                if (board[i][j] == Slot.VOID.repr) freeSlots.add(new int[] {j, i});
             }
         }
 
