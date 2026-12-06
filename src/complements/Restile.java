@@ -33,7 +33,8 @@ public class Restile {
         return printableBoard;
     }
 
-    
+    //todo Cambiar esta función para que recorra el tablero y decore cada caracter decorable
+    //todo Podría añadir colores a las entidades y debe cambiarle la forma a las frutas
     public static String[][] decorateBoard (char[][] board, int[] headCoord) {
         String[][] boardStrings = changeMatrixType(board);
         String[][] boardStWithHead = displayHeadInBoard(boardStrings, headCoord);
